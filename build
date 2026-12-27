@@ -1,0 +1,14 @@
+name: Compila Arcade Bolle
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitppc:latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: command -v unzip || (apt-get update && apt-get install -y unzip)
+      - run: unzip -o sorgenti.zip && make
+      - uses: actions/upload-artifact@v6
+        with:
+          name: arcadebolle-dol
+          path: build/boot.dol
